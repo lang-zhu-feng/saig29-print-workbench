@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>设计稿一键出印刷文件 · SAIG 29</title>
+<link rel="stylesheet" href="print.css?v=29-stock13">
+<script defer src="proof.js?v=29-stock13"></script>
+<script defer src="print.js?v=29-stock13"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="printer" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></symbol>
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+</svg>
+<header><div class="wrap row">
+  <div class="logo"><svg><use href="#printer"/></svg></div>
+  <h1>设计稿一键出印刷文件</h1>
+  <span class="spacer"></span><small id="state">设计稿留在本机</small>
+  <button type="button" class="link" id="openSettings">DeepSeek 设置</button>
+  <a class="help" href="一页说明.html" target="_blank">使用说明 ↗</a>
+</div></header>
+<main class="wrap">
+  <nav class="row">
+    <button id="batchTab" aria-pressed="true">批量出稿</button>
+    <button id="singleTab" aria-pressed="false">单张与手动设置</button>
+    <span class="spacer"></span><button id="aiStart" type="button">文字转尺寸表</button><a href="#library" id="libraryLink">示例文件 ↓</a>
+  </nav>
+  <div id="offline" hidden>当前为预览页。双击同目录的「启动.bat」即可自动打开出稿工具。<a href="http://127.0.0.1:2929/">已启动，进入工具 ↗</a></div>
+  <section id="single" hidden>
+    <form id="one" class="panel">
+      <fieldset id="controls">
+        <div class="row"><h2>设计稿</h2><button id="demo" type="button" class="link">试用主舞台导视牌</button></div>
+        <input type="file" hidden id="file" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff">
+        <button type="button" id="drop">
+          <svg><use href="#upload"/></svg>
+          <span><b id="fileName">拖入设计稿，或点击选择</b>
+          <small id="fileInfo">支持 PNG、JPG、BMP、TIFF</small></span>
+        </button>
+        <div class="row specHead"><h2>印刷参数</h2>
+          <select id="preset" aria-label="常用尺寸和示例材质">
+            <option value="">常用尺寸 · 选择物料</option>
+          </select><button id="resetForm" type="button" class="link">重置</button></div>
+        <div class="fields">
+          <label>物料编号<input id="itemId" placeholder="默认使用文件名" required maxlength="48" ></label>
+          <label>材质<input id="mat" list="papers" maxlength="40" placeholder="可直接填纸张类型"></label>
+          <datalist id="papers"><option>157g铜版纸</option><option>300g铜版纸</option><option>300g白卡</option><option>户外喷绘布</option><option>5mm雪弗板</option><option>PVC卡</option></datalist>
+        </div>
+        <div class="fields sizes">
+          <label>成品宽<em>mm</em><input type="number" required id="wMm" placeholder="按尺寸表" step="any" min="10" max="5000"></label>
+          <label>成品高<em>mm</em><input type="number" required id="hMm" placeholder="按尺寸表" step="any" min="10" max="5000"></label>
+          <label>每边出血<em>mm</em><input type="number" id="bleed" placeholder="自动估算" step="any" min="0" max="100"></label>
+        </div>
+        <div class="fields sizes stockFields">
+          <label>纸张类型<input id="paperType" list="stockTypes" maxlength="24" placeholder="非纸类留空"></label>
+          <label>克重<em>g/m²</em><input id="gsm" inputmode="decimal" placeholder="如 300" maxlength="32"></label>
+          <label>厚度<em>mm</em><input id="thickness" inputmode="decimal" placeholder="如 0.35" maxlength="32"></label>
+          <datalist id="stockTypes"><option>铜版纸</option><option>哑粉纸</option><option>白卡纸</option><option>双胶纸</option><option>牛皮纸</option><option>合成纸</option><option>特种纸</option></datalist>
+        </div>
+        <small class="stockHelp">纸张可只填纸种，板材可单填厚度。克重和厚度按制作单填写，留空不推算。</small>
+        <div class="row presets">
+          <input type="file" hidden id="singleSheet" accept=".csv,.xlsx,.json">
+          <button type="button" id="importSpec">导入尺寸表</button>
+          <button type="button" id="swap">宽高互换</button>
+          <small>固定原稿比例</small>
+        </div>
+        <label class="ticketToggle"><input type="checkbox" id="singleAI" checked>低于目标 PPI 时使用本机 AI 放大</label>
+        <p class="edgeHint">本机 AI 分析四边并选择补边方式，出稿后逐条复核 8 条裁切线。</p>
+        <p id="matchStatus" role="status">导入尺寸表后自动出稿。也可选择常用尺寸，手动生成。</p>
+        <button id="make" class="primary">生成印刷 PDF <svg><use href="#arrow"/></svg></button>
+      </fieldset>
+      <p role="status" id="message"></p>
+      <div id="downloads" class="row" hidden><a id="pdf" class="primary" download>下载 PDF</a><a id="png" download>下载预览 PNG</a><a id="open" target="_blank">打开 PDF ↗</a></div>
+    </form>
+    <aside class="panel">
+      <div class="row"><h2 id="previewTitle">示例预览</h2><small id="badge">主舞台导视牌</small></div>
+      <div class="stage"><img src="thumbs/BOM-A6.png" alt="主舞台导视牌示例" id="preview"><p id="fallback" hidden>生成后可查看印刷稿</p></div>
+      <div class="row caption"><b id="summary"></b><small>原图等比输出</small></div>
+      <p id="detail"></p>
+      <p id="warning" role="status"></p>
+    </aside>
+    <section class="panel proof" id="singleProof" aria-label="单张 PDF 局部放大" hidden></section>
+  </section>
+  <section id="batch">
+    <div class="panel">
+      <fieldset id="batchControls">
+        <div class="row lead"><h2>批量导入</h2><span class="spacer"></span>
+          <a href="会场尺寸表.xlsx" download>会场示例表</a><a href="空白尺寸表.xlsx" download>空白 Excel 表</a><button class="link" id="resetBatch">清空</button>
+        </div>
+        <p id="how">选整个文件夹或分开多选，按编号匹配后自动出稿。本机 AI 逐份分析四边、选择补边方式，再复核 PDF 的 8 条裁切线。</p>
+        <div class="fields batchPickers">
+          <input hidden type="file" id="folderInput" webkitdirectory multiple>
+          <button type="button" class="picker" id="pickFolder">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><path d="M2 9h20m-10 8v-5m-2.5 2.5L12 12l2.5 2.5"/></svg>
+            <span><b>批量导入整个文件夹</b><small>自动读取子文件夹，可直接拖入</small></span>
+          </button>
+          <input hidden type="file" id="many" multiple accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff,.xlsx,.csv,.json">
+          <button class="picker" id="pickArt"><svg><use href="#upload"/></svg><span><b id="artLabel">批量选择设计稿</b><small>多选图片，也可连同尺寸表一起选</small></span></button>
+          <input hidden type="file" id="sheet" multiple accept=".csv,.xlsx,.json">
+          <button class="picker" id="pickSheet">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M10 9v12"/></svg>
+            <span><b id="sheetLabel">批量选择尺寸表</b><small>多份 Excel、CSV、JSON 自动合并</small><small id="aiBatchInfo" hidden></small></span>
+          </button>
+        </div>
+        <div id="selectionBar" hidden>
+          <div class="row selectionHead">
+            <strong id="selectionSummary"></strong>
+            <span class="spacer"></span>
+            <input type="file" hidden id="moreFiles" multiple accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff,.xlsx,.csv,.json">
+            <input type="file" hidden id="moreFolder" webkitdirectory multiple>
+            <button type="button" class="link" id="addFiles">＋ 追加文件</button>
+            <button type="button" class="link" id="addFolder">＋ 追加文件夹</button>
+            <button type="button" class="link" id="manageFiles" aria-expanded="false" aria-controls="fileDetails">查看文件</button>
+          </div>
+          <div id="fileDetails" hidden></div>
+        </div>
+        <div class="orderTools">
+          <label class="ticketToggle"><input type="checkbox" id="subset">仅出已选物料</label>
+          <label class="ticketToggle"><input type="checkbox" checked id="autoAI">低分辨率时 AI 超分放大</label>
+          <label class="ticketToggle"><input type="checkbox" id="raiseBleed">加大偏小的出血（保留 0）</label>
+        </div>
+        <div class="row exampleLine"><div class="row trialLinks"><button id="examples" class="link">试用 10 张会场稿</button><button id="tryAI" type="button" class="link">试用 AI 放大</button></div><small>尺寸表可填纸张类型、克重和厚度。出血留空时按幅面和材质估算。</small></div>
+        <p id="matchNote" hidden role="status"></p>
+      </fieldset>
+      <div class="row goLine">
+        <p id="progress" role="status"></p>
+        <button class="primary" id="run" hidden>重试未完成项</button>
+        <div id="singleActions" class="row" hidden><a id="autoOpen" target="_blank" rel="noopener">打开 PDF ↗</a><a class="primary" id="autoDownload" download>下载 PDF</a></div>
+        <button class="primary" id="zip" hidden>批量下载 ZIP</button>
+      </div>
+    </div>
+    <section class="panel proof" id="batchProof" aria-label="出稿 PDF 局部放大" hidden></section>
+    <section id="manifest" class="panel" hidden>
+      <div class="row lead"><h2 id="batchTitle">物料清单</h2><small>成品宽 × 高，单位 mm · 含出血尺寸不含裁切线与标签区</small></div>
+      <div class="table"><table><thead><tr><th>编号与物料</th><th>成品尺寸</th><th>每边出血 / 裁切线</th><th>材质与规格</th><th>原稿 / 输出 PPI</th><th>检查结果</th><th>输出文件</th></tr></thead><tbody id="batchList"></tbody></table></div>
+    </section>
+  </section>
+  <details id="library" class="panel">
+    <summary>江岸设计周 · 示例文件 <small id="count">尺寸表 · 原稿 · PDF · PNG</small></summary>
+    <div class="row sheetLinks"><a href="会场尺寸表.xlsx" download>下载会场 Excel 尺寸表</a><a href="尺寸表.csv" download>下载 CSV 尺寸表</a></div>
+    <div class="table"><table><thead><tr><th>物料</th><th>编号</th><th>成品尺寸</th><th>出血</th><th>材质</th><th>文件</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </details>
+  <footer>SAIG  #29　 ·　江岸区蜂鸟创意</footer>
+</main>
+<template id="proofTemplate">
+  <div class="row proofTop">
+    <h2>PDF 局部放大</h2><b class="proofId"></b>
+    <span class="spacer"></span><a class="proofLink" target="_blank" rel="noopener">打开原 PDF ↗</a>
+  </div>
+  <div class="proofState" role="status">正在读取 PDF 中的裁切线和印刷参数…</div>
+  <div class="edgeReport" hidden>
+    <div class="edgeHeader"><b>本机 AI 印前检查</b><small class="edgeModel"></small></div>
+    <div class="edgeGrid">
+      <div>原稿处理<strong class="edgeUpscale"></strong></div>
+      <div>出血补边<strong class="edgeMethods"></strong></div>
+      <div>裁切提示<strong class="edgeReview"></strong></div>
+    </div>
+  </div>
+  <div class="proofBody" hidden>
+    <div class="proofDetail">
+      <div class="cornerWindow"><div class="cornerCrop"></div></div>
+      <div class="proofControls">
+        <h3>裁切线与出血</h3>
+        <div class="cornerBtns" role="group" aria-label="选择放大位置">
+          <button type="button" aria-pressed="true">左上</button><button type="button">右上</button>
+          <button type="button">左下</button><button type="button">右下</button>
+        </div>
+        <div class="proofKey"><i></i><span class="markValue">黑色短线为裁切线</span></div>
+        <div class="proofKey gapKey" hidden><i></i><span></span></div>
+        <div class="proofKey trimKey"><i></i>裁切线延长至成品边界</div>
+        <div class="proofKey bleedKey"><i></i><span></span></div>
+        <div class="markAudit" hidden></div>
+        <label class="guideSwitch"><input type="checkbox" checked>显示辅助线（仅预览）</label>
+      </div>
+    </div>
+    <div class="proofLabel">
+      <h3>印刷参数 <small>PDF 底部原图</small></h3>
+      <div class="labelClip"></div>
+      <div class="sizesProof">
+          <div>成品尺寸<b class="trimValue"></b></div><div>含出血尺寸<b class="bleedValue"></b></div>
+          <div>上、下、左、右各出血<b class="marginValue"></b></div><div>有效分辨率<b class="ppiValue"></b></div>
+          <div>材质<b class="materialValue"></b></div><div>整页尺寸（含标注）<b class="mediaValue"></b></div>
+          <div class="paperLine" hidden>纸张类型<b class="paperValue"></b></div><div class="stockLine" hidden>用料规格<b class="stockValue"></b></div>
+        </div>
+    </div>
+  </div>
+  <section class="riskPreviews" hidden>
+    <h3>贴边细节复核 <small>每个提示边展示一处 PDF 局部，蓝色虚线为裁切位置</small></h3>
+    <div class="riskList"></div>
+  </section>
+</template>
+<dialog id="sampleZoom" aria-label="示例印刷文件局部放大">
+  <button type="button" class="closeDialog" aria-label="关闭预览">×</button>
+  <section class="proof" id="libraryProof"></section>
+</dialog>
+<dialog id="settings" aria-labelledby="settingsTitle">
+  <div class="row"><h2 id="settingsTitle">第 29 题 · DeepSeek 设置</h2><button class="closeDialog" aria-label="关闭设置">×</button></div>
+  <p>仅供本题使用，密钥由当前 Windows 账户加密保存。验证时仅向 DeepSeek 查询可用模型。</p>
+  <div class="row"><label for="secret29">DeepSeek API Key</label><a href="https://platform.deepseek.com/api_keys" rel="noreferrer noopener" target="_blank">前往官网创建 API Key ↗</a></div><input id="secret29" type="password" autocomplete="off" maxlength="256" placeholder="在本机输入 API Key，保存后不再显示">
+  <p role="status" id="configState"></p>
+  <div class="row actions"><button class="primary" id="saveKey">验证并保存</button><button class="link" id="forgetKey" hidden>清除本题密钥</button></div>
+  <button class="link" id="goAi">打开尺寸表整理工具 →</button>
+</dialog>
+<dialog id="aiDialog" aria-labelledby="aiTitle">
+  <div class="row"><h2 id="aiTitle">从制作要求整理尺寸表</h2><button class="closeDialog" aria-label="关闭整理工具">×</button></div>
+  <p>点击发送后，仅将下方文字发给 DeepSeek，按账户用量计费。请去除客户隐私。设计稿、PDF 和上传的表格都留在本机。</p>
+  <label for="requirements">制作要求</label>
+  <textarea id="requirements" maxlength="4000" rows="4" placeholder="例如 D01 主舞台导视牌，宽 60 厘米，高 90 厘米，5mm 雪弗板，四边出血 3 毫米。"></textarea>
+  <div class="row actions"><button id="extract" class="primary">发送文字并整理</button><button class="link" id="toSettings">设置密钥</button></div>
+  <p role="status" id="aiState"></p>
+  <section id="draft" hidden>
+    <div class="reviewTable"><table><thead><tr><th>编号</th><th>物料</th><th>宽 mm</th><th>高 mm</th><th>出血 mm</th><th>材质</th><th>纸张类型</th><th>克重 g/m²</th><th>厚度 mm</th></tr></thead><tbody id="aiRows"></tbody></table></div>
+    <label class="confirmRow"><input type="checkbox" id="confirmed">已核对编号、成品尺寸、材质和印厂出血要求</label>
+    <div class="row actions">
+      <button id="applyAi" class="primary" disabled>应用到单张</button>
+      <button id="applyBatch" class="primary" disabled>应用到批量</button>
+      <button id="exportAi" class="link" disabled>下载尺寸表</button>
+    </div>
+    <p role="status" id="draftError"></p>
+  </section>
+</dialog>
+<script defer src="deepseek29.js?v=29-stock13"></script>
+</body>
+</html>
+

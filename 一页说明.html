@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>一页说明 — SAIG #29 设计稿一键出印刷文件</title>
+<style>
+@page{size:A4;margin:12mm 15mm}
+*{box-sizing:border-box}
+body{margin:auto;width:210mm;background:#fff;color:#1a1a1a;font:10.5pt/1.65 "Microsoft YaHei","Noto Sans SC",sans-serif;padding:12mm 15mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #174ac2;padding-bottom:3mm;font-weight:700}
+h1{font-size:20pt;margin:4mm 0 1mm;color:#174ac2}
+h2{font-size:13pt;color:#174ac2;margin:5mm 0 2mm;border-left:4px solid #174ac2;padding-left:8px}
+h3{font-size:11pt;margin:3mm 0 1mm}
+p{margin:1.5mm 0}
+table{border-collapse:collapse;width:100%;font-size:9.5pt;margin:2mm 0}
+th,td{border:1px solid #ccc;padding:3px 5px;text-align:left}
+th{background:#f5f5f5;font-weight:700}
+td:first-child{white-space:nowrap;font-family:Consolas,monospace;font-size:9pt}
+code{background:#f0f0f0;padding:1px 4px;border-radius:3px;font-size:9pt}
+.tag{display:inline-block;background:#174ac2;color:#fff;padding:1px 6px;border-radius:4px;font-size:8.5pt;margin:0 2px}
+footer{display:flex;justify-content:space-between;margin-top:5mm;padding-top:2mm;border-top:1px solid #ddd;font-size:9pt;color:#888}
+@media print{body{width:auto;padding:0;font-size:10pt;line-height:1.45}h2{margin:3mm 0 1mm}td,th{padding:2px 4px}table{font-size:8.6pt}td,th{white-space:nowrap}}
+</style>
+</head>
+<body>
+<header>
+  <div>SAIG #29 · 江岸区蜂鸟创意 · B 级 60 分</div>
+  <div>2026.12.18</div>
+</header>
+
+<h1>设计稿一键出印刷文件</h1>
+<p>双击「启动.bat」并保留窗口。打开「批量出稿」，可点「试用 10 张会场稿」运行整批示例。</p>
+<h2>设计稿与尺寸表</h2>
+<p><b>导入</b>　选择包含图片和表格的整个文件夹，或多选 PNG、JPG、BMP、TIFF 和多份 XLSX、CSV、JSON。Excel 读取首张表。跨表同编号同参数只出一份，印数不累加。冲突时可在「查看文件」里移除旧版。</p>
+<p><b>匹配</b>　按文件名匹配编号或唯一名称。多张默认检查整表，部分制作时勾选「仅出已选物料」。漏稿、重号、比例不符或无法达到目标分辨率时暂停。</p>
+<p><b>交付</b>　预检通过自动生成 PDF，PDF 和清单列出材质与用料规格。纸张类型、克重（g/m²）、厚度（mm）按制作单选填，厚度留空标为待确认。文件名含编号、材质、尺寸和出血。</p>
+<h2>江岸设计周 · 会场制作示例</h2>
+<table><tr><th>编号</th><th>物料</th><th>成品 mm</th><th>每边出血</th><th>含出血 mm</th><th>材质</th><th>实测 / 要求 PPI</th></tr>
+<tr><td>BOM-A1</td><td>主舞台背景墙</td><td>4000 × 2000</td><td>20 mm</td><td>4040 × 2040</td><td>哑光喷绘布</td><td>76.2 / 75</td></tr>
+<tr><td>BOM-A2</td><td>入口门头横板</td><td>4000 × 800</td><td>20 mm</td><td>4040 × 840</td><td>喷绘布</td><td>76.2 / 75</td></tr>
+<tr><td>BOM-A3</td><td>入口左立柱</td><td>600 × 2400</td><td>10 mm</td><td>620 × 2420</td><td>哑膜背胶</td><td>101.6 / 100</td></tr>
+<tr><td>BOM-A4</td><td>入口右立柱</td><td>600 × 2400</td><td>10 mm</td><td>620 × 2420</td><td>哑膜背胶</td><td>101.6 / 100</td></tr>
+<tr><td>BOM-A5</td><td>签到台正面围挡</td><td>1800 × 750</td><td>10 mm</td><td>1820 × 770</td><td>哑膜背胶</td><td>127.0 / 120</td></tr>
+<tr><td>BOM-A6</td><td>主舞台导视牌</td><td>600 × 900</td><td>5 mm</td><td>610 × 910</td><td>5mm雪弗板</td><td>203.2 / 150</td></tr>
+<tr><td>BOM-A7</td><td>签到区地贴</td><td>800 × 300</td><td>5 mm</td><td>810 × 310</td><td>防滑地贴</td><td>203.2 / 150</td></tr>
+<tr><td>BOM-A8</td><td>会场平面导览图</td><td>900 × 1350</td><td>10 mm</td><td>920 × 1370</td><td>5mm雪弗板</td><td>152.4 / 150</td></tr>
+<tr><td>BOM-A9</td><td>城市设计展墙画面</td><td>2400 × 1600</td><td>10 mm</td><td>2420 × 1620</td><td>哑光写真背胶</td><td>101.6 / 100</td></tr>
+<tr><td>BOM-A10</td><td>分论坛厅门牌</td><td>420 × 210</td><td>3 mm</td><td>426 × 216</td><td>5mm雪弗板</td><td>304.8 / 300</td></tr>
+</table>
+<h2>交印前核对</h2>
+<p><b>尺寸与裁切</b>　按表内指定值出血，留空按幅面和材质估算。「按建议加大」会提高偏小的值。4 米背景墙示例每边 20 mm，8 条裁切线各长 35 mm，与出血外缘相距 8 mm。按成品框原尺寸裁切，勿将整页缩放到成品尺寸。</p>
+<p><b>本机 AI</b>　每份稿件用本机模型分析四边、选择补边方式，再渲染复核八条裁切线。橙色宽度表示出血，沿内侧黑线裁切。低于目标 PPI 时可用 FSRCNN 等比放大 2、3 或 4 倍。校样时复核贴边细节、小字和二维码。</p>
+<p><b>适用范围</b>　成品宽高各 10–5000 mm，每边出血 0–100 mm，含出血至多 9000 万像素。原图不含出血与标记。交印前请与制作方确认出血补边、颜色、清晰度、包边、分幅和安装余量。</p>
+<footer><div>SAIG #29 · 江岸区蜂鸟创意</div><div>本机出稿 · 文字转尺寸表仅发送主动提交的文字</div></footer>
+</body></html>

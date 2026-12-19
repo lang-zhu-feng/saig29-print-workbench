@@ -1,0 +1,7 @@
+FSRCNN 模型来自 Saafke/FSRCNN_Tensorflow，随附 Apache License 2.0。
+https://github.com/Saafke/FSRCNN_Tensorflow
+原模型文件及 Git blob 标识
+FSRCNN_x2.pb 2509b0e19b8a45ebce2ba50128e2fcb43ce8589c
+FSRCNN_x3.pb e9c7815014804a0336960a013a592232d3222c8b
+FSRCNN_x4.pb 64b4911c7ae590af775327722aa06347961225d4
+本项目将原图模型参数转换为 NumPy 格式，使用自行编写的分块推理、对称边缘和限幅亮度融合。权重未经重新训练。

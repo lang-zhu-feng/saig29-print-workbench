@@ -1,0 +1,92 @@
+[
+  {
+    "id": "BOM-A1",
+    "name": "主舞台背景墙",
+    "w_mm": 4000,
+    "h_mm": 2000,
+    "bleed_mm": 20,
+    "material": "哑光喷绘布",
+    "min_ppi": 75
+  },
+  {
+    "id": "BOM-A2",
+    "name": "入口门头横板",
+    "w_mm": 4000,
+    "h_mm": 800,
+    "bleed_mm": 20,
+    "material": "喷绘布",
+    "min_ppi": 75
+  },
+  {
+    "id": "BOM-A3",
+    "name": "入口左立柱",
+    "w_mm": 600,
+    "h_mm": 2400,
+    "bleed_mm": 10,
+    "material": "哑膜背胶",
+    "min_ppi": 100
+  },
+  {
+    "id": "BOM-A4",
+    "name": "入口右立柱",
+    "w_mm": 600,
+    "h_mm": 2400,
+    "bleed_mm": 10,
+    "material": "哑膜背胶",
+    "min_ppi": 100
+  },
+  {
+    "id": "BOM-A5",
+    "name": "签到台正面围挡",
+    "w_mm": 1800,
+    "h_mm": 750,
+    "bleed_mm": 10,
+    "material": "哑膜背胶",
+    "min_ppi": 120
+  },
+  {
+    "id": "BOM-A6",
+    "name": "主舞台导视牌",
+    "w_mm": 600,
+    "h_mm": 900,
+    "bleed_mm": 5,
+    "material": "5mm雪弗板",
+    "min_ppi": 150
+  },
+  {
+    "id": "BOM-A7",
+    "name": "签到区地贴",
+    "w_mm": 800,
+    "h_mm": 300,
+    "bleed_mm": 5,
+    "material": "防滑地贴",
+    "min_ppi": 150
+  },
+  {
+    "id": "BOM-A8",
+    "name": "会场平面导览图",
+    "w_mm": 900,
+    "h_mm": 1350,
+    "bleed_mm": 10,
+    "material": "5mm雪弗板",
+    "min_ppi": 150
+  },
+  {
+    "id": "BOM-A9",
+    "name": "城市设计展墙画面",
+    "w_mm": 2400,
+    "h_mm": 1600,
+    "bleed_mm": 10,
+    "material": "哑光写真背胶",
+    "min_ppi": 100
+  },
+  {
+    "id": "BOM-A10",
+    "name": "分论坛厅门牌",
+    "w_mm": 420,
+    "h_mm": 210,
+    "bleed_mm": 3,
+    "material": "5mm雪弗板",
+    "min_ppi": 300
+  }
+]
